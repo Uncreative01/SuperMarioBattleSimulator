@@ -1,64 +1,68 @@
-def main():
+def Main():
 
     import random
 
-    Koopas = ["Jim", "Jake" ,"Jeff"]
-    Success = ("You successfully escaped")
+    Koopas = ["Jim", "Jake", "Jeff"]
+    Success = "You successfully escaped"
     
-    direction = input("Enter a Warp Pipe ( Red (R), Blue (B) ,Green(G), Yellow(Y) ): ").upper()
+    Direction = input("Enter a Warp Pipe ( Red (R), Blue (B), Green(G), Yellow(Y) ): ").upper()
 
-# RED PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # RED PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    if direction == "R":
+    if Direction == "R":
         print("You entered the Red Pipe.")
-        Movement = input("There was a piranha plant, you must select an option,( Jump (J), (Wait (W) ): ").upper()
+        Movement = input("There was a piranha plant, you must select an option, (Jump (J), Wait (W)): ").upper()
         if Movement == "J":  
             print("You Jumped and got bitten by a venus guy trap!")
         elif Movement == "W":
-            print(" You waited for the Piranha plant to move, then acted accordingly.")
+            print("You waited for the Piranha plant to move, then acted accordingly.")
             print(Success)
             exit()
         else:
-            ("Invaild Input")
+            print("Invalid Input")
 
-# BLUE PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # BLUE PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    elif direction == "B":
+    elif Direction == "B":
         print("You entered the Blue Pipe.")
-        Movement = input("There was a Stack of Goombas!, you must select an option,( Jump (J), (Run (R) ): ").upper()
+        Movement = input("There was a Stack of Goombas! You must select an option, (Jump (J), Run (R)): ").upper()
         if Movement == "J":
             for i in range(5):
-                print( "You Jumped on Goomba #"+ i + 1)
-                print("All the Goombas are defeated,")
-                print(Success)
-                exit()
-            
-            
-# GREEN PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    elif direction == "G":
-        print("You entered the Green Pipe.")
-        Movement = input("You ran into a trio of Koopas, you must select an option,(Jump Once (1) Jump Twice, (2) ): ").upper()
-        
-        if Movement == "1":
-            print("You jump once on the oversized Turtle", Koopas[0] ,"His shell went flying knocking out" ,Koopas[1], "and" ,Koopas[2], "and bouncing off the wall!\nAnd back into you!")
-        
-        elif Movement == "2":
-            print("You jump once on the oversized Turtle", Koopas[0] ,"His shell went flying knocking out" ,Koopas[2], "and" ,Koopas[1], "and bouncing off the wall! \n You jump again dodging the speed shell!")
+                print("You Jumped on Goomba #" + str(i + 1))
+            print("All the Goombas are defeated,")
+            print(Success)
+            exit()
+        elif Movement == "R":
+            print("You ran away safely!")
             print(Success)
             exit()
         else:
-            ("Invaild Input")
-        
-# YELLOW PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            print("Invalid Input")
 
-    elif direction == "Y":
+    # GREEN PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    elif Direction == "G":
+        print("You entered the Green Pipe.")
+        Movement = input("You ran into a trio of Koopas, you must select an option, (Jump Once (1), Jump Twice (2)): ").upper()
+        
+        if Movement == "1":
+            print("You jump once on the oversized Turtle", Koopas[0], "His shell went flying knocking out", Koopas[1], "and", Koopas[2], "and bouncing off the wall!\nAnd back into you!")
+        elif Movement == "2":
+            print("You jump once on the oversized Turtle", Koopas[0], "His shell went flying knocking out", Koopas[2], "and", Koopas[1], "and bouncing off the wall! \nYou jump again dodging the speed shell!")
+            print(Success)
+            exit()
+        else:
+            print("Invalid Input")
+        
+    # YELLOW PIPE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    elif Direction == "Y":
         print("You entered the Yellow Pipe.")    
         print("There's Bob-Ombs all around you, all you can do is take a gamble. (Safe = 5 or Higher)")
-        num = random.randint(1, 10)
-        print("You Rolled: ", num)
-        if num <= 4:
-            ("You got blown up into ashes")
+        Num = random.randint(1, 10)
+        print("You Rolled: ", Num)
+        if Num <= 4:
+            print("You got blown up into ashes")
         else:
             print("You got Luck! The Bob-Ombs blew up but nothing happened, they were duds.")
             print(Success)
@@ -67,19 +71,6 @@ def main():
     else:
         print("Invalid Input.")
 
-    print ("Game Over")
-main()
+    print("Game Over")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+Main()
